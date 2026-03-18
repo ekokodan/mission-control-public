@@ -1,0 +1,20 @@
+[build]
+  command = "pnpm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  included_files = []
+
+# API functions must be routed BEFORE the SPA catch-all
+[[redirects]]
+  from = "/.netlify/functions/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# SPA fallback — all routes go to index.html (React Router handles routing)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

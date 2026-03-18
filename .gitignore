@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Convex (keeping _generated committed for Netlify builds)
+# convex/_generated/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local Netlify folder
+.netlify
+
+# Personal deployment files (not for public)
+scripts/brief-*.json
+scripts/sync-dieko.mjs
+PRODUCT-READINESS.md
+DEPLOY.md
+BRIDGECRAFT_BUILD.md
+MORNING-BRIEF-V2-CHANGELOG.md
+.netlify/
+*.json.bak

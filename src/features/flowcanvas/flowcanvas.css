@@ -1,0 +1,163 @@
+/* FlowCanvas specific styles */
+
+/* React Flow overrides */
+.react-flow__background {
+  background: #0a0a0f !important;
+}
+
+.react-flow__minimap {
+  background: #12121a !important;
+  border: 1px solid #2a2a3a !important;
+  border-radius: 8px !important;
+}
+
+.react-flow__controls {
+  border: 1px solid #2a2a3a !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: #12121a !important;
+  border-color: #2a2a3a !important;
+  color: #8888aa !important;
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #1a1a26 !important;
+  color: #fff !important;
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor !important;
+}
+
+.react-flow__edge-path {
+  stroke-width: 2;
+}
+
+.react-flow__handle {
+  width: 8px !important;
+  height: 8px !important;
+  background: #6366f1 !important;
+  border: 2px solid #0a0a0f !important;
+}
+
+.react-flow__handle:hover {
+  background: #818cf8 !important;
+}
+
+/* Animated edge (moving dots) */
+@keyframes dash {
+  to { stroke-dashoffset: -20; }
+}
+
+.animated-edge {
+  animation: dash 0.8s linear infinite;
+}
+
+/* Edge draw-in animation for presentation steps */
+@keyframes edgeDrawIn {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+.presentation-mode .react-flow__edge.spotlight-focus-edge path.react-flow__edge-path {
+  stroke-dasharray: 1000;
+  animation: edgeDrawIn 0.8s ease-out forwards;
+}
+
+/* Node selection */
+.react-flow__node.selected .flow-node {
+  box-shadow: 0 0 0 2px #6366f1, 0 8px 32px rgba(99, 102, 241, 0.15);
+}
+
+/* Presentation mode */
+.presentation-mode .react-flow__controls,
+.presentation-mode .react-flow__minimap,
+.presentation-mode .flowcanvas-sidebar {
+  display: none !important;
+}
+
+/* Node entrance animation */
+.react-flow__node {
+  animation: nodeFadeIn 0.3s ease-out both;
+}
+
+@keyframes nodeFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Edge label styling */
+.react-flow__edge-text {
+  font-family: inherit !important;
+}
+
+.react-flow__edgelabel-renderer {
+  pointer-events: none;
+}
+
+/* Spotlight: dim unfocused nodes in presentation */
+.presentation-mode .react-flow__node {
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+.presentation-mode .react-flow__node.spotlight-dim .flow-node {
+  opacity: 0.15;
+  filter: blur(1.5px) saturate(0.3);
+}
+
+.presentation-mode .react-flow__node.spotlight-focus .flow-node {
+  opacity: 1;
+  box-shadow: 0 0 0 2px #6366f1, 0 8px 40px rgba(99, 102, 241, 0.25);
+}
+
+.presentation-mode .react-flow__edge.spotlight-dim-edge {
+  opacity: 0.08;
+  transition: opacity 0.4s ease;
+}
+
+.presentation-mode .react-flow__edge.spotlight-focus-edge {
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+/* Toast animation */
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.animate-toast {
+  animation: toastIn 0.25s ease-out;
+}
+
+/* Zoom indicator */
+.zoom-indicator {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: rgba(255,255,255,0.2);
+  pointer-events: none;
+  z-index: 10;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Recording mode */
+.recording-mode .flow-node {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.recording-mode .flow-node h3 {
+  font-size: 1rem !important;
+}
+
+.recording-mode .flow-node p {
+  font-size: 0.85rem !important;
+}

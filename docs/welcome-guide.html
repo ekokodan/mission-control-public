@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission Control — Welcome Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface-2: #1a1a1a;
+    --border: rgba(255,255,255,0.08);
+    --blue: #4f7df3;
+    --purple: #9f7aea;
+    --cyan: #38b2ac;
+    --green: #48bb78;
+    --orange: #f6ad55;
+    --pink: #ed64a6;
+    --coral: #E8440A;
+    --text: #e8e8e8;
+    --muted: #888888;
+  }
+
+  body {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 40px 48px;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(79,125,243,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ─── Cover Page ─── */
+  .cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 297mm;
+    padding: 60px 48px;
+    background: linear-gradient(135deg, #0a0a0a 0%, #0d1117 50%, #0a0a0a 100%);
+    position: relative;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
+  }
+
+  .cover-logo {
+    width: 80px; height: 80px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 32px;
+    box-shadow: 0 0 60px rgba(79,125,243,0.2);
+  }
+
+  .cover-logo svg { width: 40px; height: 40px; }
+
+  .cover h1 {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 0%, #ccc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .cover .subtitle {
+    font-size: 18px;
+    color: var(--muted);
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .cover .version {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    margin-top: 20px;
+  }
+
+  .cover .tagline {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    max-width: 400px;
+    line-height: 1.7;
+    margin-top: 32px;
+  }
+
+  /* ─── Typography ─── */
+  h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+    position: relative;
+    padding-left: 16px;
+  }
+
+  h2::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 4px; bottom: 4px;
+    width: 3px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--blue), var(--purple));
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 24px;
+    margin-bottom: 8px;
+    color: var(--blue);
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 24px;
+    line-height: 1.7;
+  }
+
+  p { font-size: 13px; margin-bottom: 12px; }
+
+  /* ─── Cards ─── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .card-grid-3 {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .card-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+    font-size: 16px;
+  }
+
+  .card h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .card p {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* ─── Diagram ─── */
+  .diagram {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin: 20px 0;
+    position: relative;
+  }
+
+  .diagram-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Architecture Diagram */
+  .arch-diagram {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .arch-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .arch-box {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    text-align: center;
+    font-size: 11px;
+    font-weight: 500;
+    position: relative;
+  }
+
+  .arch-box small {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 3px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .arch-box.command { background: rgba(79,125,243,0.1); border-color: rgba(79,125,243,0.2); color: var(--blue); }
+  .arch-box.teaching { background: rgba(72,187,120,0.1); border-color: rgba(72,187,120,0.2); color: var(--green); }
+  .arch-box.ventures { background: rgba(159,122,234,0.1); border-color: rgba(159,122,234,0.2); color: var(--purple); }
+  .arch-box.growth { background: rgba(246,173,85,0.1); border-color: rgba(246,173,85,0.2); color: var(--orange); }
+  .arch-box.creative { background: rgba(237,100,166,0.1); border-color: rgba(237,100,166,0.2); color: var(--pink); }
+  .arch-box.shared { background: rgba(56,178,172,0.08); border-color: rgba(56,178,172,0.15); color: var(--cyan); }
+  .arch-box.data { background: rgba(255,255,255,0.02); border-color: var(--border); color: var(--muted); }
+
+  .arch-connector {
+    text-align: center;
+    color: var(--muted);
+    font-size: 16px;
+    padding: 2px 0;
+    opacity: 0.4;
+  }
+
+  /* Flow Diagram */
+  .flow-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .flow-node {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .flow-arrow {
+    color: var(--muted);
+    font-size: 14px;
+    opacity: 0.5;
+  }
+
+  .flow-node.input { background: rgba(79,125,243,0.12); color: var(--blue); border: 1px solid rgba(79,125,243,0.2); }
+  .flow-node.process { background: rgba(159,122,234,0.12); color: var(--purple); border: 1px solid rgba(159,122,234,0.2); }
+  .flow-node.output { background: rgba(72,187,120,0.12); color: var(--green); border: 1px solid rgba(72,187,120,0.2); }
+
+  /* ─── Steps ─── */
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    shrink: 0;
+    flex-shrink: 0;
+  }
+
+  .step-content { flex: 1; }
+  .step-content h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .step-content p { font-size: 12px; color: var(--muted); margin: 0; }
+
+  /* ─── Code ─── */
+  .code-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--green);
+    margin: 12px 0;
+    overflow-x: auto;
+    line-height: 1.8;
+  }
+
+  .code-block .comment { color: var(--muted); }
+  .code-block .cmd { color: var(--blue); }
+
+  /* ─── Table ─── */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 12px;
+  }
+
+  .info-table th {
+    text-align: left;
+    padding: 8px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+  }
+
+  .info-table td {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  .info-table tr:nth-child(even) { background: rgba(255,255,255,0.01); }
+
+  /* ─── Badge ─── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .badge.blue { background: rgba(79,125,243,0.15); color: var(--blue); }
+  .badge.green { background: rgba(72,187,120,0.15); color: var(--green); }
+  .badge.purple { background: rgba(159,122,234,0.15); color: var(--purple); }
+  .badge.orange { background: rgba(246,173,85,0.15); color: var(--orange); }
+
+  /* ─── Footer ─── */
+  .page-footer {
+    position: absolute;
+    bottom: 24px;
+    left: 48px;
+    right: 48px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: rgba(255,255,255,0.2);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ─── Tier boxes ─── */
+  .tier-section {
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .tier-section h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .tier-section ul {
+    list-style: none;
+    padding: 0;
+  }
+  .tier-section li {
+    font-size: 11px;
+    color: var(--muted);
+    padding: 3px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+  .tier-section li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-size: 10px;
+  }
+
+  .tier-core { background: rgba(72,187,120,0.06); border: 1px solid rgba(72,187,120,0.12); }
+  .tier-enhanced { background: rgba(79,125,243,0.06); border: 1px solid rgba(79,125,243,0.12); }
+  .tier-premium { background: rgba(159,122,234,0.06); border: 1px solid rgba(159,122,234,0.12); }
+
+  .security-row {
+    display: flex;
+    gap: 12px;
+    margin: 8px 0;
+  }
+  .security-item {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+  }
+  .security-item .icon { font-size: 20px; margin-bottom: 6px; }
+  .security-item h5 { font-size: 11px; font-weight: 600; margin-bottom: 2px; }
+  .security-item p { font-size: 10px; color: var(--muted); margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ PAGE 1: COVER ═══════════════ -->
+<div class="page cover">
+  <div class="cover-logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </svg>
+  </div>
+  <h1>Mission Control</h1>
+  <p class="subtitle">Your Unified Command Center</p>
+  <p class="tagline">
+    One surface for managing projects, capturing ideas, tracking learning, orchestrating AI workflows, and running your operation.
+  </p>
+  <span class="version">v2.0 · Welcome Guide</span>
+</div>
+
+<!-- ═══════════════ PAGE 2: WHAT IS THIS? ═══════════════ -->
+<div class="page">
+  <h2>What Is Mission Control?</h2>
+  <p class="section-desc">
+    A personal command center that replaces scattered tools with one unified, real-time interface. Five domains cover every aspect of your work — toggle on what you need, hide what you don't.
+  </p>
+
+  <!-- Architecture Diagram -->
+  <div class="diagram">
+    <div class="diagram-title">System Architecture</div>
+    <div class="arch-diagram">
+      <div style="text-align:center; font-size:11px; font-weight:600; color:var(--text); margin-bottom:8px; letter-spacing:1px;">
+        MISSION CONTROL v2
+      </div>
+      <div class="arch-row">
+        <div class="arch-box command">
+          COMMAND
+          <small>Home · Tasks · Agents · Cron · Brief</small>
+        </div>
+        <div class="arch-box teaching">
+          TEACHING
+          <small>Students · Sessions · Classroom</small>
+        </div>
+        <div class="arch-box ventures">
+          VENTURES
+          <small>Projects · Investing · Pipeline</small>
+        </div>
+        <div class="arch-box growth">
+          GROWTH
+          <small>BrainDump · Knowledge · Goals</small>
+        </div>
+        <div class="arch-box creative">
+          CREATIVE
+          <small>Content · Canvas</small>
+        </div>
+      </div>
+      <div class="arch-connector">▼</div>
+      <div class="arch-row">
+        <div class="arch-box shared" style="flex:2;">
+          SHARED INTELLIGENCE
+          <small>Cross-domain search · Unified timeline · Smart suggestions</small>
+        </div>
+      </div>
+      <div class="arch-connector">▼</div>
+      <div class="arch-row">
+        <div class="arch-box data" style="flex:2;">
+          CONVEX REAL-TIME DATA LAYER
+          <small>23 tables · Instant subscriptions · Sync API · Webhook receiver</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Core Stack</h3>
+  <div class="card-grid card-grid-3" style="margin-top:8px;">
+    <div class="card" style="text-align:center;">
+      <div style="font-size:20px; margin-bottom:6px;">⚛️</div>
+      <h4>React 18</h4>
+      <p>TypeScript · Tailwind · Framer Motion</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:20px; margin-bottom:6px;">⚡</div>
+      <h4>Convex</h4>
+      <p>Real-time backend · Zero polling</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <div style="font-size:20px; margin-bottom:6px;">🚀</div>
+      <h4>Netlify</h4>
+      <p>One-command deploy · HTTPS</p>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Mission Control · Welcome Guide</span>
+    <span>Page 2</span>
+  </div>
+</div>
+
+<!-- ═══════════════ PAGE 3: GETTING STARTED ═══════════════ -->
+<div class="page">
+  <h2>Getting Started</h2>
+  <p class="section-desc">
+    Five steps from clone to running. Your own isolated instance — your data, your keys, your deployment.
+  </p>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Clone & Install</h4>
+      <p>Clone the repo and install dependencies with pnpm.</p>
+    </div>
+  </div>
+  <div class="code-block">
+    <span class="cmd">git clone</span> https://github.com/YOUR_USERNAME/mission-control.git<br>
+    <span class="cmd">cd</span> mission-control<br>
+    <span class="cmd">pnpm install</span>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Set Up Convex Backend</h4>
+      <p>Creates your own Convex deployment — completely isolated from all other users.</p>
+    </div>
+  </div>
+  <div class="code-block">
+    <span class="cmd">npx convex dev</span> <span class="comment"># Creates your Convex project + generates .env.local</span>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Configure Environment</h4>
+      <p>Create a .env file with your own credentials. Nothing is shared.</p>
+    </div>
+  </div>
+  <div class="code-block">
+    <span class="comment"># .env</span><br>
+    COMMANDER_PASSWORD=<span style="color:var(--orange);">your-secure-password</span><br>
+    SYNC_SECRET=<span style="color:var(--orange);">your-random-secret</span><br>
+    VITE_GEMINI_API_KEY=<span style="color:var(--orange);">optional-for-ai-tutor</span>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <h4>Launch</h4>
+      <p>Start the local dev server. Opens at localhost:5176.</p>
+    </div>
+  </div>
+  <div class="code-block">
+    <span class="cmd">pnpm dev</span>
+  </div>
+
+  <div class="step">
+    <div class="step-num">5</div>
+    <div class="step-content">
+      <h4>Onboarding</h4>
+      <p>Log in → complete the 3-step wizard (name, timezone, modules) → you're in.</p>
+    </div>
+  </div>
+
+  <!-- Onboarding Flow Diagram -->
+  <div class="diagram" style="margin-top:16px;">
+    <div class="diagram-title">First Run Flow</div>
+    <div class="flow-diagram">
+      <div class="flow-node input">Login</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node process">Welcome</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node process">Profile Setup</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node process">Choose Modules</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node output">Dashboard ✓</div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Mission Control · Welcome Guide</span>
+    <span>Page 3</span>
+  </div>
+</div>
+
+<!-- ═══════════════ PAGE 4: MODULES ═══════════════ -->
+<div class="page">
+  <h2>Modules Overview</h2>
+  <p class="section-desc">
+    Toggle modules on/off in Settings. Disabled modules disappear from the sidebar — zero clutter.
+  </p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon" style="background:rgba(79,125,243,0.15);">⚙️</div>
+      <h4 style="color:var(--blue);">Command</h4>
+      <p>Home dashboard, task kanban, agent monitoring, cron jobs, morning brief, communications.</p>
+      <p style="margin-top:6px;"><span class="badge blue">Always On</span></p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:rgba(72,187,120,0.15);">👨‍🏫</div>
+      <h4 style="color:var(--green);">Teaching</h4>
+      <p>Student roster, session scheduling with calendar sync, interactive classroom with AI voice tutor.</p>
+      <p style="margin-top:6px;"><span class="badge green">Optional</span></p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:rgba(159,122,234,0.15);">🚀</div>
+      <h4 style="color:var(--purple);">Ventures</h4>
+      <p>Project tracker with milestones, investment thesis tracking, orchestration pipeline monitor.</p>
+      <p style="margin-top:6px;"><span class="badge purple">Optional</span></p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:rgba(246,173,85,0.15);">🧠</div>
+      <h4 style="color:var(--orange);">Growth</h4>
+      <p>BrainDump thought capture, GTD-style triage, knowledge graph, quarterly→monthly→weekly goals.</p>
+      <p style="margin-top:6px;"><span class="badge orange">Recommended</span></p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:rgba(237,100,166,0.15);">🎬</div>
+      <h4 style="color:var(--pink);">Creative</h4>
+      <p>Content factory (research→idea→script→film→publish), architecture diagramming with FlowCanvas.</p>
+      <p style="margin-top:6px;"><span class="badge purple">Optional</span></p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:rgba(56,178,172,0.15);">📖</div>
+      <h4 style="color:var(--cyan);">Docs & Settings</h4>
+      <p>In-app documentation, theme toggle (dark/light), module management, data export/import.</p>
+      <p style="margin-top:6px;"><span class="badge blue">Always On</span></p>
+    </div>
+  </div>
+
+  <h3>Feature Tiers</h3>
+  <div class="tier-section tier-core">
+    <h4 style="color:var(--green);">🟢 Core — Works Immediately (No API Keys)</h4>
+    <ul>
+      <li>Tasks (Kanban) · Projects (milestones) · BrainDump (capture + triage)</li>
+      <li>Goals (quarterly → monthly → weekly) · FlowCanvas (diagrams)</li>
+      <li>Morning Brief (manual) · Docs · Theme switching · Export/Import</li>
+    </ul>
+  </div>
+  <div class="tier-section tier-enhanced">
+    <h4 style="color:var(--blue);">🔵 Enhanced — Requires API Keys</h4>
+    <ul>
+      <li>Classroom Orb AI voice tutor (Gemini API key)</li>
+      <li>Calendar sync (Google Calendar integration)</li>
+    </ul>
+  </div>
+  <div class="tier-section tier-premium">
+    <h4 style="color:var(--purple);">🟣 Premium — Requires Agent Framework</h4>
+    <ul>
+      <li>Agent monitoring · Automated cron jobs · Real-time sync</li>
+      <li>Automated morning briefs · Discord communications tracking</li>
+    </ul>
+  </div>
+
+  <div class="page-footer">
+    <span>Mission Control · Welcome Guide</span>
+    <span>Page 4</span>
+  </div>
+</div>
+
+<!-- ═══════════════ PAGE 5: DATA FLOW ═══════════════ -->
+<div class="page">
+  <h2>How Data Flows</h2>
+  <p class="section-desc">
+    Everything connects. A thought becomes a task. A task lives in a project. A project generates content. The system thinks in connections, not silos.
+  </p>
+
+  <!-- BrainDump Pipeline -->
+  <div class="diagram">
+    <div class="diagram-title">BrainDump → Action Pipeline</div>
+    <div class="flow-diagram" style="margin-bottom:12px;">
+      <div class="flow-node input">💡 Raw Thought</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node process">🔄 Triage</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node output">✅ Task</div>
+    </div>
+    <div class="flow-diagram" style="margin-bottom:12px;">
+      <div class="flow-node input" style="visibility:hidden;">placeholder</div>
+      <span class="flow-arrow" style="visibility:hidden;">→</span>
+      <div class="flow-node process" style="visibility:hidden;">placeholder</div>
+      <span class="flow-arrow">↗</span>
+      <div class="flow-node output">📁 Project</div>
+    </div>
+    <div class="flow-diagram">
+      <div class="flow-node input" style="visibility:hidden;">x</div>
+      <span class="flow-arrow" style="visibility:hidden;">→</span>
+      <div class="flow-node process" style="visibility:hidden;">x</div>
+      <span class="flow-arrow">↗</span>
+      <div class="flow-node output">🎬 Content Idea</div>
+    </div>
+    <div style="text-align:center; margin-top:12px; font-size:10px; color:var(--muted);">
+      Every thought gets triaged. Act on it, schedule it, incubate it, or kill it. Nothing falls through the cracks.
+    </div>
+  </div>
+
+  <!-- Content Pipeline -->
+  <div class="diagram">
+    <div class="diagram-title">Content Factory Pipeline</div>
+    <div class="flow-diagram">
+      <div class="flow-node input">🔍 Research</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node input">📊 Score</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node process">💡 Idea</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node process">📝 Script</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node process">🎥 Film</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node output">✅ Published</div>
+    </div>
+  </div>
+
+  <!-- Sync Diagram -->
+  <div class="diagram">
+    <div class="diagram-title">External Sync Architecture</div>
+    <div style="display:flex; gap:16px; align-items:center; justify-content:center;">
+      <div style="text-align:center;">
+        <div class="flow-node input" style="display:inline-block; margin-bottom:4px;">AI Agents</div><br>
+        <div class="flow-node input" style="display:inline-block; margin-bottom:4px;">Calendar</div><br>
+        <div class="flow-node input" style="display:inline-block;">Webhooks</div>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center;">
+        <span class="flow-arrow" style="font-size:20px;">→</span>
+        <span style="font-size:9px; color:var(--muted); font-family:'JetBrains Mono';">/sync</span>
+      </div>
+      <div class="flow-node process" style="display:inline-block; padding:16px 20px;">
+        ⚡ Convex<br>
+        <span style="font-size:9px;">Real-time DB</span>
+      </div>
+      <span class="flow-arrow" style="font-size:20px;">→</span>
+      <div class="flow-node output" style="display:inline-block; padding:16px 20px;">
+        🖥️ Mission Control<br>
+        <span style="font-size:9px;">Instant updates</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Data Model at a Glance</h3>
+  <table class="info-table">
+    <tr><th>Category</th><th>Tables</th><th>Count</th></tr>
+    <tr><td>Auth & Preferences</td><td>sessions, userPreferences</td><td>2</td></tr>
+    <tr><td>Core Operations</td><td>tasks, projects, activities, dailyStats</td><td>4</td></tr>
+    <tr><td>Teaching</td><td>students, tutoringSessions, lessons, lessonProgress</td><td>4</td></tr>
+    <tr><td>Knowledge</td><td>topics, learningEdges, sessionRecords</td><td>3</td></tr>
+    <tr><td>Content</td><td>contentIdeas, contentResearch</td><td>2</td></tr>
+    <tr><td>Growth</td><td>thoughts, quarterlyGoals, milestones, stretches</td><td>4</td></tr>
+    <tr><td>AI Ops</td><td>agents, cronJobs, cronRuns, pipelines</td><td>4</td></tr>
+  </table>
+
+  <div class="page-footer">
+    <span>Mission Control · Welcome Guide</span>
+    <span>Page 5</span>
+  </div>
+</div>
+
+<!-- ═══════════════ PAGE 6: SECURITY & MOBILE ═══════════════ -->
+<div class="page">
+  <h2>Security & Isolation</h2>
+  <p class="section-desc">
+    Every deployment is fully isolated. Your data, your keys, your instance. Nothing is shared between users.
+  </p>
+
+  <div class="security-row">
+    <div class="security-item">
+      <div class="icon">🔐</div>
+      <h5>Isolated Backend</h5>
+      <p>Your own Convex deployment. No shared databases.</p>
+    </div>
+    <div class="security-item">
+      <div class="icon">🔑</div>
+      <h5>Your Keys Only</h5>
+      <p>API keys live in .env — never in the codebase.</p>
+    </div>
+    <div class="security-item">
+      <div class="icon">👤</div>
+      <h5>Role-Based Auth</h5>
+      <p>Admin (full access) and Viewer (read-only) roles.</p>
+    </div>
+    <div class="security-item">
+      <div class="icon">🛡️</div>
+      <h5>Protected Sync</h5>
+      <p>Bearer token auth on all sync endpoints.</p>
+    </div>
+  </div>
+
+  <div class="diagram">
+    <div class="diagram-title">Isolation Model</div>
+    <div style="display:flex; gap:24px; justify-content:center;">
+      <div style="text-align:center; flex:1;">
+        <div style="border:1px solid rgba(72,187,120,0.3); border-radius:12px; padding:16px; background:rgba(72,187,120,0.05);">
+          <div style="font-size:14px; font-weight:600; color:var(--green); margin-bottom:8px;">Your Instance</div>
+          <div style="font-size:10px; color:var(--muted); line-height:1.8;">
+            Your Convex deployment<br>
+            Your .env credentials<br>
+            Your student data<br>
+            Your API keys
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; color:var(--muted); font-size:24px;">✕</div>
+      <div style="text-align:center; flex:1;">
+        <div style="border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px; background:rgba(255,255,255,0.02);">
+          <div style="font-size:14px; font-weight:600; color:var(--muted); margin-bottom:8px;">Other Instance</div>
+          <div style="font-size:10px; color:rgba(255,255,255,0.2); line-height:1.8;">
+            Separate Convex deployment<br>
+            Separate credentials<br>
+            Separate data<br>
+            No cross-access
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:12px; font-size:10px; color:var(--muted);">
+      The repo contains code only — zero data, zero keys, zero personal info.
+    </div>
+  </div>
+
+  <h2 style="margin-top:32px;">Mobile Experience</h2>
+  <p class="section-desc">
+    On smaller screens, the sidebar is replaced by a native-feeling bottom tab bar.
+  </p>
+
+  <div class="diagram">
+    <div class="diagram-title">Mobile Navigation</div>
+    <div style="max-width:280px; margin:0 auto;">
+      <div style="border:2px solid var(--border); border-radius:24px; overflow:hidden; background:var(--bg);">
+        <div style="padding:16px; min-height:160px; display:flex; align-items:center; justify-content:center;">
+          <div style="text-align:center; color:var(--muted); font-size:12px;">
+            <div style="font-size:24px; margin-bottom:8px;">📱</div>
+            Full app content renders here
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-around; padding:10px 8px; border-top:1px solid var(--border); background:rgba(12,12,12,0.95);">
+          <div style="text-align:center;"><div style="font-size:14px;">🏠</div><div style="font-size:8px; color:var(--blue); margin-top:2px;">Home</div></div>
+          <div style="text-align:center;"><div style="font-size:14px;">✅</div><div style="font-size:8px; color:var(--muted); margin-top:2px;">Tasks</div></div>
+          <div style="text-align:center;"><div style="font-size:14px;">💡</div><div style="font-size:8px; color:var(--muted); margin-top:2px;">Brain</div></div>
+          <div style="text-align:center;"><div style="font-size:14px;">📁</div><div style="font-size:8px; color:var(--muted); margin-top:2px;">Projects</div></div>
+          <div style="text-align:center;"><div style="font-size:14px;">⋯</div><div style="font-size:8px; color:var(--muted); margin-top:2px;">More</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Mission Control · Welcome Guide</span>
+    <span>Page 6</span>
+  </div>
+</div>
+
+<!-- ═══════════════ PAGE 7: QUICK REFERENCE ═══════════════ -->
+<div class="page">
+  <h2>Quick Reference</h2>
+  <p class="section-desc">Common commands, key pages, and environment variables at a glance.</p>
+
+  <h3>Essential Commands</h3>
+  <div class="code-block">
+    <span class="comment"># Development</span><br>
+    <span class="cmd">pnpm dev</span>              <span class="comment"># Start local dev server (port 5176)</span><br>
+    <span class="cmd">pnpm build</span>            <span class="comment"># Build for production</span><br><br>
+    <span class="comment"># Convex Backend</span><br>
+    <span class="cmd">npx convex dev</span>        <span class="comment"># Start Convex dev (first time: creates project)</span><br>
+    <span class="cmd">npx convex deploy</span>     <span class="comment"># Deploy functions to production</span><br><br>
+    <span class="comment"># Deploy & Demo</span><br>
+    <span class="cmd">netlify deploy --prod --dir=dist</span><br>
+    <span class="cmd">npx convex run demoSeed:loadDemoData</span>
+  </div>
+
+  <h3>Page Map</h3>
+  <table class="info-table">
+    <tr><th>Route</th><th>Page</th><th>Module</th></tr>
+    <tr><td style="font-family:'JetBrains Mono'; font-size:11px;">/</td><td>Gateway (orbital landing)</td><td>Core</td></tr>
+    <tr><td style="font-family:'JetBrains Mono'; font-size:11px;">/home</td><td>Smart Briefing Dashboard</td><td>Core</td></tr>
+    <tr><td style="font-family:'JetBrains Mono'; font-size:11px;">/tasks</td><td>Kanban Board</td><td>Core</td></tr>
+    <tr><td style="font-family:'JetBrains Mono'; font-size:11px;">/brain-dump</td><td>Thought Capture + Triage</td><td>Growth</td></tr>
+    <tr><td style="font-family:'JetBrains Mono'; font-size:11px;">/projects</td><td>Project Tracker</td><td>Ventures</td></tr>
+    <tr><td style="font-family:'JetBrains Mono'; font-size:11px;">/classroom</td><td>Interactive Lessons + AI Tutor</td><td>Teaching</td></tr>
+    <tr><td style="font-family:'JetBrains Mono'; font-size:11px;">/content</td><td>Content Factory</td><td>Creative</td></tr>
+    <tr><td style="font-family:'JetBrains Mono'; font-size:11px;">/canvas</td><td>FlowCanvas Diagrams</td><td>Creative</td></tr>
+    <tr><td style="font-family:'JetBrains Mono'; font-size:11px;">/agents</td><td>AI Agent Monitor</td><td>AI Ops</td></tr>
+    <tr><td style="font-family:'JetBrains Mono'; font-size:11px;">/cron</td><td>Scheduled Jobs</td><td>AI Ops</td></tr>
+    <tr><td style="font-family:'JetBrains Mono'; font-size:11px;">/settings</td><td>Theme, Modules, Export</td><td>Core</td></tr>
+    <tr><td style="font-family:'JetBrains Mono'; font-size:11px;">/docs</td><td>Documentation</td><td>Core</td></tr>
+  </table>
+
+  <h3>Environment Variables</h3>
+  <table class="info-table">
+    <tr><th>Variable</th><th>Required</th><th>Purpose</th></tr>
+    <tr><td style="font-family:'JetBrains Mono'; font-size:11px;">COMMANDER_PASSWORD</td><td>Yes</td><td>Admin login password</td></tr>
+    <tr><td style="font-family:'JetBrains Mono'; font-size:11px;">VIEWER_PASSWORD</td><td>No</td><td>Read-only access password</td></tr>
+    <tr><td style="font-family:'JetBrains Mono'; font-size:11px;">SYNC_SECRET</td><td>Recommended</td><td>Protects /sync endpoint</td></tr>
+    <tr><td style="font-family:'JetBrains Mono'; font-size:11px;">VITE_GEMINI_API_KEY</td><td>No</td><td>Enables Classroom Orb AI tutor</td></tr>
+    <tr><td style="font-family:'JetBrains Mono'; font-size:11px;">VITE_CONVEX_URL</td><td>Auto</td><td>Your Convex deployment URL</td></tr>
+  </table>
+
+  <div style="margin-top:24px; text-align:center; padding:24px; border:1px solid var(--border); border-radius:16px; background:linear-gradient(135deg, rgba(79,125,243,0.05), rgba(159,122,234,0.05));">
+    <div style="font-size:24px; margin-bottom:8px;">⚡</div>
+    <div style="font-size:16px; font-weight:600; margin-bottom:4px;">Ready to Launch</div>
+    <div style="font-size:12px; color:var(--muted);">
+      Clone → Install → Configure → Run → Build your command center.
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Mission Control · Welcome Guide</span>
+    <span>Page 7</span>
+  </div>
+</div>
+
+</body>
+</html>
